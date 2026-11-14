@@ -14,8 +14,8 @@ An educational lab, working and tested (13 tests).
 
 ## Features
 
-- **Feature extraction** (`features.py`): `extract_mfcc` and `extract_features_from_signal` — MFCC with `n_mfcc=13`, `n_fft=2048`, `hop_length=512`; a fixed-size `2 × n_mfcc` vector.
-- **Model** (`model.py`): `DeepfakeAudioDetector` — a features + `LogisticRegression` pipeline (`random_state=42`); `TrainResult` with training accuracy.
+- **Feature extraction** (`features.py`): `extract_mfcc` and `extract_features_from_signal`, MFCC with `n_mfcc=13`, `n_fft=2048`, `hop_length=512`; a fixed-size `2 × n_mfcc` vector.
+- **Model** (`model.py`): `DeepfakeAudioDetector`, a features + `LogisticRegression` pipeline (`random_state=42`); `TrainResult` with training accuracy.
 - **CLI** (`cli.py`) with two subcommands:
   - `detector-deepfake-audio train --features <csv> [--model-out <pkl>]`
   - `detector-deepfake-audio predict <audio> --model <pkl>`
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 detector-deepfake-audio/
 ├── pyproject.toml · BRIEF.md
 ├── src/detector_deepfake_audio/
@@ -77,12 +77,12 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **MFCC + LogisticRegression as a baseline**: simple, fast and interpretable; neural models (RawNet, AASIST) beat this baseline but require far more data/compute.
-- **Fixed-size vector (MFCC mean + std)**: independent of audio length, which simplifies training.
+- MFCC + LogisticRegression as a baseline: simple, fast and interpretable; neural models (RawNet, AASIST) beat this baseline but require far more data/compute.
+- Fixed-size vector (MFCC mean + std): independent of audio length, which simplifies training.
 
 ## Known limitations and roadmap
 
-- An educational baseline — it does not compete with production deepfake detectors (ASVspoof).
+- An educational baseline, it does not compete with production deepfake detectors (ASVspoof).
 - Training via a feature CSV; no bundled real/synthetic audio dataset.
 
 ## Development process
@@ -91,4 +91,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

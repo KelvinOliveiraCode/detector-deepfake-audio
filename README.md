@@ -14,8 +14,8 @@ Laboratório educacional funcional e testado (13 testes).
 
 ## Funcionalidades
 
-- **Extração de características** (`features.py`): `extract_mfcc` e `extract_features_from_signal` — MFCC com `n_mfcc=13`, `n_fft=2048`, `hop_length=512`; vetor fixo de `2 × n_mfcc`.
-- **Modelo** (`model.py`): `DeepfakeAudioDetector` — pipeline de características + `LogisticRegression` (`random_state=42`); `TrainResult` com acurácia de treino.
+- **Extração de características** (`features.py`): `extract_mfcc` e `extract_features_from_signal`, MFCC com `n_mfcc=13`, `n_fft=2048`, `hop_length=512`; vetor fixo de `2 × n_mfcc`.
+- **Modelo** (`model.py`): `DeepfakeAudioDetector`, pipeline de características + `LogisticRegression` (`random_state=42`); `TrainResult` com acurácia de treino.
 - **CLI** (`cli.py`) com dois subcomandos:
   - `detector-deepfake-audio train --features <csv> [--model-out <pkl>]`
   - `detector-deepfake-audio predict <audio> --model <pkl>`
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 detector-deepfake-audio/
 ├── pyproject.toml · BRIEF.md
 ├── src/detector_deepfake_audio/
@@ -77,12 +77,12 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **MFCC + LogisticRegression como linha de base**: simples, rápido e interpretável; modelos neurais (RawNet, AASIST) superam essa baseline mas exigem muito mais dados/computação.
-- **Vetor de tamanho fixo (média+desvio dos MFCC)**: independente da duração do áudio, o que simplifica o treino.
+- MFCC + LogisticRegression como linha de base: simples, rápido e interpretável; modelos neurais (RawNet, AASIST) superam essa baseline mas exigem muito mais dados/computação.
+- Vetor de tamanho fixo (média+desvio dos MFCC): independente da duração do áudio, o que simplifica o treino.
 
 ## Limitações conhecidas e roadmap
 
-- Linha de base educacional — não compete com detectores de deepfake de produção (ASVspoof).
+- Linha de base educacional, não compete com detectores de deepfake de produção (ASVspoof).
 - Treino via CSV de características; sem dataset embutido de áudio real/sintético.
 
 ## Processo de desenvolvimento
@@ -91,4 +91,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
